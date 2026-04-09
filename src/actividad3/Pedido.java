@@ -15,7 +15,7 @@ public class Pedido {
 	public static class Builder {
 		private String cliente;
 		private String direccion;
-		private int telefono;
+		private int telefono = -1;
 		private String email;
 		private String observaciones;
 		
@@ -41,6 +41,6 @@ public class Pedido {
 	}
 	@Override
 	public String toString() {
-		return String.format("cliente: %s, dirección: %s %s %s %s\n",cliente, direccion, telefono==-1?"":String.format("telefono: %s", telefono), email.isEmpty()?"":String.format("email: %s", email), observaciones.isEmpty()?"":String.format("observaciones: %s", observaciones));
+		return String.format("cliente: %s, dirección: %s %s %s %s\n",cliente, direccion, telefono==-1?"":String.format("telefono: %s", telefono), email==null?"":String.format("email: %s", email), observaciones==null?"":String.format("observaciones: %s", observaciones));
 	}
 }
